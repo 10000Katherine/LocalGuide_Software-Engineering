@@ -1,45 +1,70 @@
-# LocalGuide 🌍
-**AI-Powered C2C Tour Guide Platform**
+# LocalGuide Connect
 
-LocalGuide Connect is a Consumer-to-Consumer (C2C) tour guide booking platform founded by a team of software engineering students in Canada. The platform addresses inefficiencies in the tourism industry by directly connecting travelers with verified local guides, reducing intermediary costs while maintaining high standards of trust and safety. 
+A tour guide booking platform that connects travellers directly with local guides in Canada. Travellers can search, book and review tours; guides manage their tours and availability; administrators verify guides and manage users.
 
-## 🎯 Project Vision
-Our mission is to build a transparent, AI-powered marketplace that benefits both travelers seeking authentic local experiences and professional guides who want to establish sustainable businesses without excessive platform fees.
+This was a 12-week Agile/Scrum project by a four-person team for a software engineering course at Douglas College (January to April 2026).
 
-## 💎 Core Value Propositions
-- **Affordable Access**: Low commission model (12% vs industry standard 20-30%).
-- **Smart Discovery**: Smart search and filtering to reduce booking time.
-- **Authentic Experiences**: Focus on hidden cultural treasures and local lifestyles.
-- **Verified Trust**: Transparent pricing and verified guide credentials for traveler safety.
+**My role (Zhi Kang):** Backend lead, responsible for the authentication and user module: registration, login, JWT access and refresh tokens, password reset and tourist profiles.
 
-## 📂 Project Documentation
-For detailed information regarding our project requirements, business case, and development roadmap, please refer to the following resources:
+## Features
 
-- **📄 Project Proposal 1**: [LocalGuide-Group3-proposal.pdf](./docs/proposal1/LocalGuide-Group3-proposal.pdf)
-- **📄 Project Proposal 2**: [LocalGuide-Group3-proposal2.pdf](./docs/proposal2/LocalGuide-Group3-proposal2.pdf)
-- **☁️ Requirements & Design Document**: [Google Docs Link](https://docs.google.com/document/d/1ccwN8AG62yl9nib6weKiWco2B2Lt0h56zSaBtOYWsWg/edit?tab=t.0)
-- **🎥 Product Demo & Presentation**: [Online Video Link](https://drive.google.com/file/d/1kuOv6p57LE3pItfNREmhj3w_pTsPurky/view?usp=drive_link)
-- **🚀 Team Testing Quickstart**: [team-testing-quickstart.md](./docs/team-testing-quickstart.md)
+- **Travellers:** search guides and tours by location, date, language, category and price; request bookings; save favourites; leave reviews
+- **Guides:** manage a profile, tours and availability; accept or decline booking requests; reply to reviews; apply for verification
+- **Administrators:** review guide verification requests, manage users and view analytics
+- **Security:** role-based access with Spring Security and JWT
 
-## 📅 Roadmap Overview
-This project follows an **Agile/Scrum** methodology with a 12-week development timeline, focusing on delivering a Minimum Viable Product (MVP) that includes core features for tourists, guides, and administrators. 
+Payments and notifications are simulated. The code uses stubs in place of a real payment gateway and email service, so no money moves and no email is sent. AI-assisted features were planned for a later phase and are not part of this version.
 
-## 🧩 Development Structure
-To support parallel collaboration, the repository uses a module-based folder structure aligned with the 4 developer responsibilities:
+## Tech stack
 
-```text
-apps/backend/src/main/java/com/localguide/modules/
-  authuser/         -> Dev1 (Auth and User)
-  guidetour/        -> Dev2 (Guide, Tour, Search, Availability)
-  bookingpayment/   -> Dev3 (Booking, Payment, Notification)
-  reviewadmin/      -> Dev4 (Review, Favorites, Admin)
+| Area | Tools |
+|---|---|
+| Backend | Java 17, Spring Boot 3.3, Spring Security, Spring Data JPA |
+| Frontend | Vue 3, Vite, Pinia, Element Plus, Axios |
+| Database | H2 in memory by default, MySQL supported |
+| Testing and CI | JUnit, GitHub Actions |
+| API contracts | OpenAPI |
 
-apps/web/src/modules/
-  auth-user/        -> Dev1
-  guide-tour/       -> Dev2
-  booking-payment/  -> Dev3
-  review-admin/     -> Dev4
+## Run locally
+
+Requirements: Java 17 or later, Maven, Node.js 20 or later.
+
+**Backend** (PowerShell), available at `http://localhost:8080/api/v1`:
+
+```powershell
+cd apps/backend
+$env:JWT_SECRET = "localguide-dev-secret-please-change"
+mvn spring-boot:run
 ```
 
-## LocalGuide Connect – Run Instructions
-team-testing-quickstart
+**Frontend**, in a second terminal, available at `http://localhost:5173`:
+
+```powershell
+cd apps/web
+npm install
+npm run dev
+```
+
+The backend loads sample data at startup. Test accounts and a step-by-step walkthrough are in the [testing quickstart](./docs/team-testing-quickstart.md).
+
+Run the backend tests with `mvn test` from `apps/backend`.
+
+## Project structure
+
+The backend and frontend are split into the same four modules, so team members could work in parallel:
+
+| Module | Backend package | Frontend folder |
+|---|---|---|
+| Authentication and users | `authuser` | `auth-user` |
+| Guides, tours, search and availability | `guidetour` | `guide-tour` |
+| Bookings and payments | `bookingpayment` | `booking-payment` |
+| Reviews, favourites and admin | `reviewadmin` | `review-admin` |
+
+## Documentation
+
+- [Project proposal 1](./docs/proposal1/LocalGuide-Group3-proposal.pdf)
+- [Project proposal 2](./docs/proposal2/LocalGuide-Group3-proposal2.pdf)
+- [API contracts](./contracts/openapi)
+- [Module ownership](./docs/module-ownership.md)
+- [Project document (Google Docs)](https://docs.google.com/document/d/1ccwN8AG62yl9nib6weKiWco2B2Lt0h56zSaBtOYWsWg/edit?tab=t.0)
+- [Project video (Google Drive)](https://drive.google.com/file/d/1kuOv6p57LE3pItfNREmhj3w_pTsPurky/view?usp=drive_link)
